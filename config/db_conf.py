@@ -4,10 +4,11 @@ from dotenv import load_dotenv
 
 from sqlalchemy.ext.asyncio import async_sessionmaker, AsyncSession, create_async_engine
 
-# pip install "sqlalchemy[asyncio]" aiomysql
-
+# 安装依赖：pip install "sqlalchemy[asyncio]" aiomysql
 
 # 数据库URL
+# 数据库账号密码不写死在代码里，统一放到项目根目录的 .env 文件，
+# 该文件已被 .gitignore 排除，不会随代码提交到仓库
 load_dotenv()
 
 DB_USER = os.getenv("DB_USER")
@@ -16,10 +17,12 @@ DB_HOST = os.getenv("DB_HOST")
 DB_PORT = os.getenv("DB_PORT")
 DB_NAME = os.getenv("DB_NAME")
 
+# 任一变量缺失都会拼出 "None" 这样的错误连接串，启动时直接报错便于定位
 missing = [k for k in ("DB_USER", "DB_PASSWORD", "DB_HOST", "DB_PORT", "DB_NAME") if not os.getenv(k)]
 if missing:
     raise RuntimeError(f"缺少环境变量: {missing}，请检查 .env 文件")
 
+# 连接串格式：mysql+aiomysql://用户名:密码@主机:端口/库名?参数
 ASYNC_DATABASE_URL = (
     f"mysql+aiomysql://{DB_USER}:{DB_PASSWORD}"
     f"@{DB_HOST}:{DB_PORT}/{DB_NAME}?charset=utf8mb4"
