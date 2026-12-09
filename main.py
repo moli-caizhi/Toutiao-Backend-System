@@ -2,10 +2,15 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 # 导入的是模块 news.py，所以下面必须写 news.router，不能直接写 router
-from routers import news
+from routers import news, users
+from utils.exception_handlers import register_exception_handlers
 
 # 创建应用实例，所有路由最终都挂到它身上
 app = FastAPI()
+
+# 注册异常处理器
+register_exception_handlers(app)
+
 
 # 添加中间件 --> 解决跨域问题
 app.add_middleware(
@@ -28,6 +33,7 @@ async def root():
 # include_router：批量注册，把 router 里的所有接口挂到 app
 # news.router：传对象，不加括号 --> 挂载 news 路由器下的所有接口
 app.include_router(news.router)
+app.include_router(users.router)
 
 if __name__ == "__main__":
     import uvicorn
