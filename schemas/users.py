@@ -46,3 +46,18 @@ class UserAuthResponse(BaseModel):
         from_attributes=True  # 允许从 ORM 对象属性中取值
     )                         # Pydantic用 “读属性” 的方式取数据，而不是只能用 “读字典键” 的方式
                               # Pydantic 默认只认字典：dict
+
+
+# 更新用户信息的模型类
+class UserUpdateRequest(BaseModel):
+    nickname: str = None
+    avatar: str = None
+    gender: str = None
+    bio: str = None
+    phone: str = None
+
+
+# 修改密码的模型类
+class UserChangePasswordRequest(BaseModel):
+    old_password: str = Field(..., alias="oldPassword", description="旧密码")
+    new_password: str = Field(..., min_length=6, alias="newPassword", description="新密码")

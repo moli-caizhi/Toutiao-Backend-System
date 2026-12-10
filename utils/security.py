@@ -12,6 +12,8 @@ def get_hash_password(password: str):
 
 
 # 密码验证: verify 返回值是布尔型
+# plain_password: 明文密码
+# hashed_password: 哈希值(密文密码)
 def verify_password(plain_password, hashed_password):
     # 验证密码是否正确
     return pwd_context.verify(plain_password, hashed_password)
