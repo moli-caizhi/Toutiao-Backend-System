@@ -2,7 +2,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 # 导入的是模块 news.py，所以下面必须写 news.router，不能直接写 router
-from routers import news, users, favorite
+from routers import news, users, favorite, history
 from utils.exception_handlers import register_exception_handlers
 
 # 创建应用实例，所有路由最终都挂到它身上
@@ -35,7 +35,7 @@ async def root():
 app.include_router(news.router)
 app.include_router(users.router)
 app.include_router(favorite.router)
-
+app.include_router(history.router)
 
 if __name__ == "__main__":
     import uvicorn
